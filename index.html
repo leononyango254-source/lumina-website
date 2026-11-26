@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Lumina — Patient-controlled health data with privacy at its core</title>
+<meta name="description" content="Lumina enables private health-data sharing and collaboration without compromising patient control or data privacy.">
+<meta name="theme-color" content="#0B1728">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lumina — Health-data infrastructure">
+<meta property="og:description" content="Lumina enables private health-data sharing and collaboration without compromising patient control or data privacy.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Lumina","description":"Patient-controlled health-data infrastructure."}
+</script>
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --navy:#EAF3F8;
+  --ink:#0B1728;
+  --teal:#16B8A6;
+  --cyan:#73D6E7;
+  --off:#0B1728;
+  --white:#10243A;
+  --slate:#98B0C2;
+  --pale:#122A40;
+  --line:rgba(115,214,231,.16);
+  --line-dark:rgba(255,255,255,.14);
+  --text:#EAF3F8;
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px;
+  --s5:48px; --s6:64px; --s7:96px; --s8:128px;
+
+  --maxw:1240px;
+  --gutter:72px;
+  --head:'Manrope',sans-serif;
+  --body:'Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:var(--body);font-size:17px;line-height:1.7;color:var(--navy);background:var(--off);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.035em;line-height:1.12;color:var(--navy)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:2px}
+
+.container{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:14px;margin-bottom:var(--s3)}
+.eyebrow::after{content:"";width:42px;height:1px;background:currentColor;opacity:.45}
+.lede{font-size:18px;line-height:1.75;color:var(--slate);max-width:620px}
+.section{padding:var(--s8) 0}
+.section-tight{padding:var(--s7) 0}
+.text-link{display:inline-flex;align-items:center;gap:9px;font-family:var(--head);font-weight:600;font-size:15px;color:var(--navy);border-bottom:1px solid var(--teal);padding-bottom:5px;transition:color .2s,gap .2s}
+.text-link:hover{color:var(--teal);gap:14px}
+.text-link .arrow{font-size:17px;line-height:1}
+
+/* ================= BUTTONS ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:4px;font-family:var(--head);font-weight:600;font-size:15px;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s,transform .2s;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--teal);color:var(--ink)}
+.btn-primary:hover{background:var(--cyan)}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-outline:hover{border-color:var(--cyan)}
+.btn-teal{background:var(--teal);color:var(--ink)}
+.btn-teal:hover{background:var(--cyan)}
+.btn-ghost-light{background:transparent;border-color:rgba(255,255,255,.35);color:var(--white)}
+.btn-ghost-light:hover{background:rgba(255,255,255,.07)}
+
+/* ================= HEADER ================= */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(11,23,40,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s}
+.site-header.scrolled{background:rgba(11,23,40,.97);border-bottom-color:var(--line);box-shadow:0 4px 20px rgba(0,0,0,.22)}
+.header-inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);height:76px;display:flex;align-items:center;gap:var(--s5)}
+.logo{display:inline-flex;align-items:center;gap:11px;flex:none}
+.logo svg{width:31px;height:31px}
+.logo span{font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.19em;color:var(--navy)}
+.main-nav{display:flex;align-items:center;gap:30px;margin-left:auto}
+.main-nav a{font-size:14px;font-weight:500;color:var(--navy);position:relative;padding:6px 0;transition:color .2s}
+.main-nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--teal);transition:width .25s}
+.main-nav a:hover{color:var(--teal)}
+.main-nav a:hover::after{width:100%}
+.header-cta{padding:11px 20px;font-size:13.5px;flex:none}
+.menu-toggle{display:none;margin-left:auto;background:none;border:none;cursor:pointer;color:var(--navy);width:44px;height:44px;align-items:center;justify-content:center}
+.menu-toggle svg{width:24px;height:24px}
+.mobile-menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 12px 30px rgba(16,36,58,.08);padding:var(--s3) var(--gutter) var(--s5)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 0;font-family:var(--head);font-size:17px;font-weight:600;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:var(--s3);width:100%}
+
+/* ================= HERO ================= */
+.hero{background:linear-gradient(180deg,#0B1728 0%,#0D2136 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:48fr 52fr;gap:var(--s6);align-items:center;padding-top:var(--s7);padding-bottom:var(--s7)}
+.hero h1{font-size:clamp(42px,4.6vw,64px);line-height:1.08;letter-spacing:-.04em;margin-bottom:var(--s4)}
+.hero h1 span{display:block}
+.hero .lede{margin-bottom:var(--s2);max-width:540px}
+.hero h2.lede{font-family:var(--body);font-weight:400;letter-spacing:0;line-height:1.7}
+.hero .lede strong{font-weight:600;color:var(--navy)}
+.hero-copy p.support{font-size:16px;color:var(--slate);max-width:520px;margin-bottom:var(--s5)}
+.hero-actions{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.hero-visual{position:relative;width:100%;background:var(--ink);border:1px solid rgba(115,214,231,.18);border-radius:6px;overflow:hidden;box-shadow:0 26px 64px rgba(11,23,40,.18)}
+.hero-visual svg{width:100%;height:auto}
+@keyframes flowDash{to{stroke-dashoffset:-42}}
+.flow-line{stroke-dasharray:5 16;animation:flowDash 2.8s linear infinite}
+
+/* ================= VALUE STRIP ================= */
+.value-strip{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.value-item{display:flex;align-items:center;gap:16px;padding:30px 26px;border-right:1px solid var(--line)}
+.value-item:first-child{padding-left:0}
+.value-item:last-child{border-right:none}
+.value-item svg{width:25px;height:25px;flex:none;color:var(--teal)}
+.value-item span{font-family:var(--head);font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.3}
+
+/* ================= TWO-COL SECTIONS ================= */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center}
+.split h2,.section-head h2{font-size:clamp(36px,3.6vw,46px);margin-bottom:var(--s3)}
+.split .lede{margin-bottom:var(--s4)}
+.diagram-frame{align-self:start;background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:var(--s4)}
+.diagram-frame svg{width:100%;height:auto}
+
+/* ================= DIFFERENCE (editorial rows) ================= */
+.section-head{max-width:760px;margin-bottom:var(--s7)}
+.diff-list{border-top:1px solid var(--line)}
+.diff-row{display:grid;grid-template-columns:70px 56px 1fr 1.25fr;gap:var(--s3);align-items:start;padding:34px 0;border-bottom:1px solid var(--line);transition:padding-left .25s}
+.diff-row:hover{padding-left:10px}
+.diff-num{font-family:var(--head);font-size:14px;font-weight:600;color:var(--teal);padding-top:6px}
+.diff-ic{color:var(--navy)}
+.diff-ic svg{width:28px;height:28px}
+.diff-row h3{font-size:22px;letter-spacing:-.02em}
+.diff-row p{font-size:16px;color:var(--slate);line-height:1.7}
+
+/* ================= STAKEHOLDERS ================= */
+.stake-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:var(--s6)}
+.stake{background:var(--white);padding:34px 30px 30px;display:flex;flex-direction:column;min-height:210px;transition:background .25s}
+.stake:hover{background:var(--pale)}
+.stake-ic{color:var(--teal);margin-bottom:var(--s3)}
+.stake-ic svg{width:28px;height:28px}
+.stake h3{font-size:19px;margin-bottom:10px}
+.stake p{font-size:15px;color:var(--slate);line-height:1.6;flex:1}
+.stake .go{margin-top:var(--s3);font-size:13px;color:var(--teal);font-weight:600;display:flex;align-items:center;gap:8px;min-height:32px}
+.stake:hover .go{opacity:1;transform:translateX(0)}
+
+/* ================= WORKFLOW ================= */
+.workflow{position:relative;margin-top:var(--s7)}
+.workflow-track{position:absolute;left:9%;right:9%;top:31px;height:1px;background:var(--line)}
+.workflow-track::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--teal),var(--cyan));transform-origin:left;transform:scaleX(0);transition:transform 1.2s ease}
+.workflow.in .workflow-track::after{transform:scaleX(1)}
+.wf-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;position:relative}
+.wf-step{text-align:center}
+.wf-num{width:62px;height:62px;margin:0 auto var(--s3);border-radius:50%;background:var(--white);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:600;font-size:15px;color:var(--navy);position:relative;z-index:1;transition:border-color .2s,color .2s}
+.wf-step:hover .wf-num{border-color:var(--teal);color:var(--teal)}
+.wf-step h3{font-size:18px;margin-bottom:10px}
+.wf-step p{font-size:14.5px;color:var(--slate);line-height:1.6;max-width:200px;margin:0 auto}
+
+/* ================= PRIVACY (DARK) ================= */
+.privacy{background:#081524;color:var(--white)}
+.privacy h2{color:var(--text)}
+.privacy .eyebrow{color:var(--cyan)}
+.privacy .lede{color:rgba(255,255,255,.68)}
+.privacy .lede strong{color:var(--text)}
+.principle-list{margin-top:var(--s5);border-top:1px solid var(--line-dark)}
+.principle-row{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line-dark)}
+.principle-num{font-family:var(--head);font-weight:600;font-size:14px;color:var(--cyan)}
+.principle-row h3{color:var(--text);font-size:18px;margin-bottom:6px}
+.principle-row p{font-size:14.5px;color:rgba(255,255,255,.68);line-height:1.7}
+.privacy-visual{align-self:start;background:#0E1D30;border:1px solid var(--line-dark);border-radius:6px;padding:var(--s4)}
+.privacy-visual svg{width:100%;height:auto}
+
+/* ================= RESEARCH ================= */
+.research{background:transparent;padding-top:var(--s6);padding-bottom:var(--s6);border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(32,199,183,.45),transparent) 1}
+.research h2{font-size:clamp(36px,3.6vw,46px);margin-bottom:var(--s3)}
+.support{color:var(--slate)}
+.mini-label{font-family:var(--body);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-top:20px;margin-bottom:8px}
+.supporting-line{margin-top:var(--s5);padding-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--slate);max-width:900px}
+.privacy-layers{background:transparent;padding-top:var(--s6);padding-bottom:var(--s6);border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(32,199,183,.45),transparent) 1}
+.patient-section{background:var(--white);border-top:1px solid var(--line-dark);padding-top:var(--s6)}
+.research-grid{display:grid;grid-template-columns:52fr 48fr;gap:var(--s7);align-items:center}
+.research-tags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:var(--s4) 0 var(--s5);padding:0;list-style:none}
+.research-tags span{font-size:13px;color:var(--navy);border:1px solid var(--line);border-radius:4px;background:var(--white);padding:10px 12px;line-height:1.4}
+.research-note{font-size:13.5px;color:var(--slate);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:0}
+.research-note strong{color:var(--navy)}
+.research-visual{width:100%;background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:var(--s4)}
+.research-visual svg{width:100%;height:auto}
+
+/* ================= PARTNER ================= */
+.partner{padding:var(--s6) 0;background:var(--white);border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(32,199,183,.45),transparent) 1;text-align:center}
+.partner h2{font-size:clamp(36px,3.6vw,48px);max-width:760px;margin:0 auto var(--s3)}
+.partner p{max-width:600px;margin:0 auto var(--s5);color:var(--slate);font-size:18px}
+.partner-actions{display:flex;justify-content:center;gap:var(--s3);flex-wrap:wrap}
+.lightpaper-tag{display:inline-flex;align-items:center;gap:12px;margin-top:36px;padding:12px 18px;border:1px solid var(--line);border-radius:40px;color:var(--text);font-family:var(--head);font-weight:600;font-size:14px;transition:border-color .2s,background .2s,transform .2s}
+.lightpaper-tag:hover{border-color:var(--teal);background:rgba(32,199,183,.06);transform:translateY(-2px)}
+.lightpaper-tag svg{width:18px;height:18px;color:var(--teal)}
+.lightpaper-tag .lightpaper-meta{font-family:var(--body);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.lightpaper-tag .lightpaper-arrow{color:var(--teal);font-size:16px;transition:transform .2s}
+.lightpaper-tag:hover .lightpaper-arrow{transform:translateX(3px)}
+
+/* ================= FOOTER ================= */
+.site-footer{background:#071320;color:rgba(255,255,255,.62);padding:var(--s7) 0 var(--s4)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:var(--s6);padding-bottom:var(--s6);border-bottom:1px solid var(--line-dark)}
+.footer-brand .logo span{color:var(--text)}
+.footer-brand p{margin-top:var(--s3);font-size:15px;max-width:280px;line-height:1.7}
+.footer-col h3{color:var(--cyan);font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}
+.footer-col a{display:block;font-size:14px;padding:9px 0;color:rgba(255,255,255,.72)}
+.footer-col a:hover{color:var(--teal)}
+.footer-bottom{display:flex;justify-content:space-between;gap:var(--s3);padding-top:var(--s3);font-size:13px;color:rgba(255,255,255,.5)}
+.footer-bottom div{display:flex;gap:24px}
+.footer-bottom a{padding:6px 0}
+.footer-bottom a:hover{color:var(--teal)}
+
+/* ================= REVEAL ================= */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ================= INTERACTIONS ================= */
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero.in .hero-copy>*{animation:heroIn .5s cubic-bezier(.2,.7,.2,1) both}
+.hero.in .hero-copy>*:nth-child(2){animation-delay:.05s}
+.hero.in .hero-copy>*:nth-child(3){animation-delay:.12s}
+.hero.in .hero-copy>*:nth-child(4){animation-delay:.19s}
+.hero.in .hero-copy>*:nth-child(5){animation-delay:.26s}
+.btn svg,.text-link .arrow{transition:transform .2s ease}
+.btn:hover svg,.text-link:hover .arrow{transform:translateX(3px)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn:focus-visible,.text-link:focus-visible,button.stake:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+.nav-item{position:relative;display:flex;align-items:center;gap:2px}
+.drop-toggle{background:none;border:none;color:inherit;cursor:pointer;padding:5px;display:flex;align-items:center;opacity:.65}
+.drop-toggle:hover{opacity:1}
+.drop-toggle svg{width:10px;height:10px;transition:transform .2s}
+.drop-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.nav-drop{position:absolute;top:calc(100% + 14px);left:-20px;min-width:236px;background:#10243A;border:1px solid var(--line);border-radius:6px;padding:10px;box-shadow:0 20px 44px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:30}
+.nav-item:hover .nav-drop,.nav-item:focus-within .nav-drop,.nav-item.open .nav-drop{opacity:1;visibility:visible;transform:none}
+.nav-drop a{display:block;padding:9px 12px;font-size:13.5px;color:var(--slate);border-radius:4px}
+.nav-drop a:hover{background:rgba(115,214,231,.08);color:var(--text)}
+.main-nav a.active{color:var(--teal)}
+.main-nav a.active::after{width:100%}
+.mobile-menu{display:block;max-height:0;opacity:0;visibility:hidden;overflow:hidden;transition:max-height .32s ease,opacity .22s ease,visibility .32s}
+.mobile-menu.open{max-height:640px;opacity:1;visibility:visible}
+.mobile-sub{padding-left:16px;border-left:1px solid var(--line);margin:2px 0 12px}
+.mobile-sub a{font-size:13.5px;font-weight:500;color:var(--slate);padding:8px 0}
+
+.hero-visual .custody-node{cursor:pointer;transition:opacity .25s}
+.hero-visual .link-layer{transition:opacity .25s}
+.hero-visual[data-active] .link-layer{opacity:.16}
+.hero-visual[data-active] .custody-node:not(.is-active){opacity:.34}
+.hero-visual .node-ring{transition:stroke .2s,stroke-width .2s}
+.hero-visual .custody-node:hover .node-ring,.hero-visual .custody-node.is-active .node-ring,.hero-visual .custody-node:focus-visible .node-ring{stroke:#D8FBFF;stroke-width:2.2}
+.hero-visual .highlight-path{opacity:0;transition:opacity .25s;pointer-events:none}
+.hero-visual[data-active] .highlight-path{opacity:1}
+.visual-caption{border-top:1px solid rgba(115,214,231,.14);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px;font-size:12.5px;line-height:1.5;color:#98B0C2}
+.visual-caption strong{color:var(--text);font-weight:600}
+.visual-caption button{background:none;border:1px solid var(--line);color:var(--cyan);border-radius:3px;padding:6px 11px;font-size:11px;cursor:pointer;flex:none}
+.visual-caption button:hover{border-color:var(--cyan)}
+
+
+button.wf-step{background:none;border:0;width:100%;cursor:pointer;font:inherit;color:inherit}
+.wf-step .wf-num{transition:background .2s,color .2s,border-color .2s}
+.wf-step.active .wf-num{background:var(--teal);color:var(--ink);border-color:var(--teal)}
+
+.diff-ic{transition:color .2s,transform .2s}
+.diff-row:hover .diff-ic{color:var(--teal);transform:translateX(2px)}
+
+.patient-list{margin:var(--s5) 0 0;border-top:1px solid var(--line)}
+.patient-item{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.patient-item span{font-family:var(--head);font-weight:600;font-size:12px;color:var(--teal);flex:none}
+.patient-item p{font-size:16px;line-height:1.65;color:var(--navy)}
+.patient-note{margin-top:20px;font-size:15px;line-height:1.7;color:var(--slate)}
+.privacy-diff{border-top-color:var(--line-dark)}
+.privacy-diff .diff-row{border-bottom-color:var(--line-dark)}
+.privacy-diff .diff-num,.privacy-diff .diff-ic{color:var(--cyan)}
+.privacy-diff h3{color:var(--text)}
+.privacy-diff p{color:rgba(255,255,255,.68)}
+.storage-split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:6px;overflow:hidden;margin:var(--s5) 0 0}
+.storage-item{background:#081524;padding:20px 22px}
+.storage-item h3{color:var(--cyan);font-size:14px;margin-bottom:6px}
+.storage-item p{font-size:13.5px;color:rgba(255,255,255,.68)}
+.storage-note{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:10px}
+@media(max-width:640px){.storage-split{grid-template-columns:1fr}}
+
+.faq-section{background:transparent;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);padding:var(--s5) 0}
+.faq-section .section-head{margin-bottom:0}
+.faq-list{max-width:920px;margin-top:var(--s4);border-top:1px solid var(--line-dark)}
+.faq-item{border-bottom:1px solid var(--line-dark)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 4px;font-family:var(--head);font-weight:600;font-size:18px;letter-spacing:-.01em;color:var(--text)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;font-family:var(--body);font-size:22px;font-weight:400;line-height:1;color:var(--teal);transition:transform .2s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.faq-item p{padding:0 60px 26px 4px;font-size:15.5px;line-height:1.75;color:rgba(255,255,255,.68);max-width:780px}
+@media(max-width:640px){.faq-item summary{font-size:16px}.faq-item p{padding-right:16px}}
+
+@media(max-width:1100px){
+  :root{--gutter:48px}
+  .header-inner{gap:var(--s4)}
+  .main-nav{gap:20px}
+  .hero-grid{gap:var(--s4)}
+  .split,.research-grid{gap:var(--s5)}
+  .diff-row{grid-template-columns:52px 46px 1fr;gap:var(--s2)}
+  .diff-row p{grid-column:3}
+}
+@media(max-width:900px){
+  :root{--gutter:36px}
+  .main-nav{display:none}
+  .menu-toggle{display:flex}
+  .header-cta{display:none}
+  .hero-grid{grid-template-columns:1.05fr 0.95fr;gap:var(--s4);padding-top:var(--s6);padding-bottom:var(--s6)}
+  .hero h1{font-size:clamp(36px,4vw,50px)}
+  .hero-visual{max-width:none;margin:0}
+  .value-grid{grid-template-columns:1fr 1fr}
+  .value-item:nth-child(2){border-right:none}
+  .value-item:nth-child(3){padding-left:0;border-top:1px solid var(--line)}
+  .value-item:nth-child(4){border-top:1px solid var(--line)}
+  .split{grid-template-columns:1fr}
+  .research-grid{grid-template-columns:1.05fr .95fr;gap:var(--s4)}
+    .stake-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:var(--s5)}
+}
+@media(max-width:640px){
+  :root{--gutter:24px;--s8:88px;--s7:72px}
+  body{font-size:16px}
+  .header-inner{height:66px}
+  .mobile-menu{top:66px;padding-left:var(--gutter);padding-right:var(--gutter)}
+  .hero-grid{padding-top:var(--s6);padding-bottom:var(--s6)}
+  .hero h1{font-size:clamp(42px,10vw,48px)}
+  .hero-actions{gap:var(--s3)}
+  .value-item{padding:22px 16px}
+  .value-item span{font-size:13.5px}
+  .section-head{margin-bottom:var(--s6)}
+  .diff-row{grid-template-columns:40px 1fr;padding:24px 0;gap:12px}
+  .diff-num{padding-top:4px}
+  .diff-ic{grid-column:1}
+  .diff-row h3{grid-column:2;font-size:19px}
+  .diff-row p{grid-column:2;font-size:15px}
+  .stake-grid{grid-template-columns:1fr}
+  .stake{min-height:auto}
+  .lightpaper-tag{width:100%;justify-content:center;flex-wrap:wrap;text-align:center}
+  .visual-caption{align-items:flex-start;flex-direction:column;gap:10px}
+  .research-tags{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+    .wf-grid{display:flex;grid-template-columns:none;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+  .wf-step{flex:0 0 210px;text-align:center;scroll-snap-align:start}
+  .wf-num{margin:0 auto var(--s3)}
+  .wf-step p{max-width:200px;margin:0 auto}
+  .workflow::after{content:"Swipe to explore →";display:block;text-align:center;font-size:12px;color:var(--teal);margin-top:6px}
+  .workflow-track{display:none}
+}
+@media(max-width:480px){
+  .hero-grid{grid-template-columns:1fr}
+  .research-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:520px;margin:0 auto}
+  .hero h1{font-size:clamp(38px,10vw,46px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .hero.in .hero-copy>*{animation:none!important;opacity:1!important;transform:none!important}
+  .flow-line{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top" aria-label="Lumina, home">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M29 11A13 13 0 1 0 31 24" stroke="#16B8A6" stroke-width="2.4" stroke-linecap="round"/>
+        <g stroke="#16B8A6" stroke-width="1.5" stroke-linecap="round">
+          <path d="M20 20 12.5 24"/><path d="M20 20 27.5 23.5"/><path d="M20 20 18 12.5"/>
+        </g>
+        <circle cx="20" cy="20" r="3.2" fill="#16B8A6"/>
+        <circle cx="12" cy="24.5" r="2" fill="#16B8A6"/>
+        <circle cx="28" cy="24" r="2" fill="#16B8A6"/>
+        <circle cx="17.6" cy="11.8" r="2" fill="#16B8A6"/>
+      </svg>
+      <span>LUMINA</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#platform">Platform</a>
+      <span class="nav-item">
+        <a href="#solutions">Solutions</a>
+        <button class="drop-toggle" id="solutions-toggle" aria-label="Solutions submenu" aria-expanded="false" aria-controls="solutions-drop">
+          <svg viewBox="0 0 12 12" fill="none"><path d="M2 4.5 6 8l4-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <span class="nav-drop" id="solutions-drop">
+          <a href="/solutions/hospitals">Hospitals &amp; Healthcare Providers</a>
+          <a href="/solutions/pharmaceutical">Pharmaceutical Companies</a>
+          <a href="/solutions/insurers">Insurers &amp; Health Payers</a>
+          <a href="/solutions/governments">Governments &amp; Public Health</a>
+          <a href="/solutions/researchers">Research Institutions</a>
+          <a href="/solutions/ai">AI &amp; Health Technology</a>
+        </span>
+      </span>
+      <a href="#privacy-layers">Privacy &amp; Security</a>
+      <a href="#research">Research &amp; AI</a>
+      <a href="/about">About</a>
+    </nav>
+    <a href="/partner" class="btn btn-primary header-cta">Partner with Lumina</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="#platform">Platform</a>
+    <a href="#solutions">Solutions</a>
+    <div class="mobile-sub">
+      <a href="/solutions/hospitals">Hospitals &amp; Healthcare Providers</a>
+      <a href="/solutions/pharmaceutical">Pharmaceutical Companies</a>
+      <a href="/solutions/insurers">Insurers &amp; Health Payers</a>
+      <a href="/solutions/governments">Governments &amp; Public Health</a>
+      <a href="/solutions/researchers">Research Institutions</a>
+      <a href="/solutions/ai">AI &amp; Health Technology</a>
+    </div>
+    <a href="#privacy-layers">Privacy &amp; Security</a>
+    <a href="#research">Research &amp; AI</a>
+    <a href="/about">About</a>
+    <a href="/partner" class="btn btn-primary">Partner with Lumina</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Health-data infrastructure</div>
+      <h1><span>Patient-controlled health data</span><span>with privacy at its core</span></h1>
+      <h2 class="lede">Lumina enables private health-data sharing and collaboration without compromising patient control or data privacy</h2>
+      <div class="hero-actions">
+        <a href="#platform" class="btn btn-primary">Explore the platform</a>
+        <a href="#how-it-works" class="text-link">How Lumina works <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" aria-label="A luminous patient-controlled cryptographic core connected to six authorized institutional nodes">
+      <svg viewBox="0 0 720 620" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A patient-controlled cryptographic core connected to six authorized institutional nodes">
+        <defs>
+          <radialGradient id="field" cx="50%" cy="48%" r="64%">
+            <stop offset="0" stop-color="#123C55"/>
+            <stop offset=".58" stop-color="#0C2237"/>
+            <stop offset="1" stop-color="#071321"/>
+          </radialGradient>
+          <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#73D6E7" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#16B8A6" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#73D6E7" opacity=".13"/>
+          </pattern>
+          <filter id="glow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="9"/></filter>
+          <filter id="glowBig" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="22"/></filter>
+          <path id="l1" d="M118 112C190 120 232 190 292 247"/>
+          <path id="l2" d="M602 112C530 120 488 190 428 247"/>
+          <path id="l3" d="M84 305C150 305 210 305 278 305"/>
+          <path id="l4" d="M636 305C570 305 510 305 442 305"/>
+          <path id="l5" d="M118 498C190 490 232 420 292 363"/>
+          <path id="l6" d="M602 498C530 490 488 420 428 363"/>
+        </defs>
+
+        <rect width="720" height="620" fill="url(#field)"/>
+        <rect width="720" height="620" fill="url(#dots)"/>
+        <circle cx="360" cy="305" r="268" fill="url(#aura)"/>
+        <g stroke="#73D6E7" stroke-opacity=".08">
+          <circle cx="360" cy="305" r="150"/><circle cx="360" cy="305" r="215"/><circle cx="360" cy="305" r="278"/>
+        </g>
+
+        <!-- luminous connection paths -->
+        <g fill="none" stroke-linecap="round">
+          <g class="link-layer" stroke="#16B8A6" stroke-width="13" opacity=".22" filter="url(#glow)">
+            <use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/><use href="#l5"/><use href="#l6"/>
+          </g>
+          <g class="link-layer" stroke="#73D6E7" stroke-width="3" opacity=".55">
+            <use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/><use href="#l5"/><use href="#l6"/>
+          </g>
+          <g class="link-layer flow-line" stroke="#D8FBFF" stroke-width="1.6" opacity=".9">
+            <use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/><use href="#l5"/><use href="#l6"/>
+          </g>
+        </g>
+        <use id="custody-highlight" class="highlight-path" href="#l1" stroke="#D8FBFF" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <g fill="#73D6E7">
+          <circle cx="205" cy="180" r="3.5" opacity=".8"/><circle cx="515" cy="180" r="3.5" opacity=".8"/>
+          <circle cx="181" cy="305" r="3.5" opacity=".8"/><circle cx="539" cy="305" r="3.5" opacity=".8"/>
+          <circle cx="205" cy="430" r="3.5" opacity=".8"/><circle cx="515" cy="430" r="3.5" opacity=".8"/>
+        </g>
+
+        <!-- central cryptographic custody core -->
+        <path d="M360 209 443 257 443 353 360 401 277 353 277 257Z" fill="#16B8A6" opacity=".38" filter="url(#glowBig)"/>
+        <path d="M360 209 443 257 443 353 360 401 277 353 277 257Z" fill="#0B1C2D" stroke="#73D6E7" stroke-width="2"/>
+        <path d="M360 231 424 268 424 342 360 379 296 342 296 268Z" fill="#0E2A3C" stroke="#16B8A6" stroke-opacity=".7" stroke-width="1.2"/>
+        <circle cx="360" cy="305" r="52" fill="#73D6E7" opacity=".10" filter="url(#glow)"/>
+        <circle cx="360" cy="282" r="14" stroke="#73D6E7" stroke-width="2.4"/>
+        <path d="M333 330c3-14 12-21 27-21s24 7 27 21" stroke="#73D6E7" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="translate(404,342)" stroke="#16B8A6" stroke-width="2" fill="#0B1C2D">
+          <circle r="6"/><path d="M0 6v11M0 13h7" stroke-linecap="round"/>
+        </g>
+        <g stroke="#16B8A6" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round">
+          <path d="M309 264h22M309 271h13M389 264h22M398 271h13"/>
+        </g>
+        <text x="360" y="437" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" letter-spacing="2" fill="#73D6E7">PATIENT CRYPTOGRAPHIC CUSTODY</text>
+
+        <!-- authorized institutional nodes -->
+        <g class="custody-node" data-key="hospital" tabindex="0" role="button" aria-label="Hospital" transform="translate(118,112)">
+          <circle r="48" fill="#73D6E7" opacity=".20" filter="url(#glow)"/>
+          <circle class="node-ring" r="34" fill="#0A1A2B" stroke="#73D6E7" stroke-opacity=".7" stroke-width="1.4"/>
+          <circle r="27" fill="#0E2436" stroke="#16B8A6" stroke-opacity=".5"/>
+          <g stroke="#73D6E7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M-8 7V-5l8-4 8 4v12M-8 7h16M-2 7V2h4v5"/><path d="M0-6v5M-2.5-3.5h5"/>
+          </g>
+          <text y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="500" fill="#C9DCE8">Hospital</text>
+        </g>
+        <g class="custody-node" data-key="research" tabindex="0" role="button" aria-label="Research institution" transform="translate(602,112)">
+          <circle r="48" fill="#73D6E7" opacity=".20" filter="url(#glow)"/>
+          <circle class="node-ring" r="34" fill="#0A1A2B" stroke="#73D6E7" stroke-opacity=".7" stroke-width="1.4"/>
+          <circle r="27" fill="#0E2436" stroke="#16B8A6" stroke-opacity=".5"/>
+          <g stroke="#73D6E7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M-4-9h8M-2-9v6L-7 5a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3L2-3v-6"/><path d="M-5 3h10"/>
+          </g>
+          <text y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="500" fill="#C9DCE8">Research institution</text>
+        </g>
+        <g class="custody-node" data-key="pharma" tabindex="0" role="button" aria-label="Pharmaceutical company" transform="translate(84,305)">
+          <circle r="48" fill="#73D6E7" opacity=".20" filter="url(#glow)"/>
+          <circle class="node-ring" r="34" fill="#0A1A2B" stroke="#73D6E7" stroke-opacity=".7" stroke-width="1.4"/>
+          <circle r="27" fill="#0E2436" stroke="#16B8A6" stroke-opacity=".5"/>
+          <g stroke="#73D6E7" stroke-width="1.7" stroke-linecap="round" fill="none">
+            <rect x="-10" y="-5" width="20" height="10" rx="5"/><path d="M0-5v10"/>
+          </g>
+          <text y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="500" fill="#C9DCE8">Pharmaceutical company</text>
+        </g>
+        <g class="custody-node" data-key="insurer" tabindex="0" role="button" aria-label="Insurer" transform="translate(636,305)">
+          <circle r="48" fill="#73D6E7" opacity=".20" filter="url(#glow)"/>
+          <circle class="node-ring" r="34" fill="#0A1A2B" stroke="#73D6E7" stroke-opacity=".7" stroke-width="1.4"/>
+          <circle r="27" fill="#0E2436" stroke="#16B8A6" stroke-opacity=".5"/>
+          <g stroke="#73D6E7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M0-9-8-6v5c0 4.5 3.4 7.5 8 9 4.6-1.5 8-4.5 8-9v-5L0-9Z"/><path d="m-3.5 0 2.5 2.5 5-6"/>
+          </g>
+          <text y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="500" fill="#C9DCE8">Insurer</text>
+        </g>
+        <g class="custody-node" data-key="government" tabindex="0" role="button" aria-label="Government" transform="translate(118,498)">
+          <circle r="48" fill="#73D6E7" opacity=".20" filter="url(#glow)"/>
+          <circle class="node-ring" r="34" fill="#0A1A2B" stroke="#73D6E7" stroke-opacity=".7" stroke-width="1.4"/>
+          <circle r="27" fill="#0E2436" stroke="#16B8A6" stroke-opacity=".5"/>
+          <g stroke="#73D6E7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M-10 8h20M-11-1 0-8l11 7M-9 8V-1M-4 8V-1M1 8V-1M6 8V-1"/>
+          </g>
+          <text y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="500" fill="#C9DCE8">Government</text>
+        </g>
+        <g class="custody-node" data-key="ai" tabindex="0" role="button" aria-label="Healthcare AI" transform="translate(602,498)">
+          <circle r="48" fill="#73D6E7" opacity=".20" filter="url(#glow)"/>
+          <circle class="node-ring" r="34" fill="#0A1A2B" stroke="#73D6E7" stroke-opacity=".7" stroke-width="1.4"/>
+          <circle r="27" fill="#0E2436" stroke="#16B8A6" stroke-opacity=".5"/>
+          <g stroke="#73D6E7" stroke-width="1.7" stroke-linecap="round" fill="none">
+            <rect x="-8" y="-8" width="16" height="16" rx="2"/><rect x="-3.5" y="-3.5" width="7" height="7" rx="1"/>
+            <path d="M-8-3h-4M-8 3h-4M8-3h4M8 3h4M-3-8v-4M3-8v-4M-3 8v4M3 8v4"/>
+          </g>
+          <text y="56" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="500" fill="#C9DCE8">Healthcare AI</text>
+        </g>
+
+        <text x="28" y="34" font-family="Inter,sans-serif" font-size="10" letter-spacing="1.8" fill="#73D6E7" opacity=".75">LUMINA · INFRASTRUCTURE</text>
+        <text x="360" y="600" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" letter-spacing="1.8" fill="#5E8DA1">ONE SHARED INFRASTRUCTURE · DEFINED PERMISSIONS FOR EVERY PARTICIPANT</text>
+      </svg>
+      <div class="visual-caption" aria-live="polite">
+        <span id="custody-caption">Select an organization to see how it connects to Lumina.</span>
+        <button type="button" id="custody-reset" hidden>Reset view</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUE STRIP ============ -->
+<section class="value-strip" aria-label="Core principles">
+  <div class="container">
+    <div class="value-grid">
+      <div class="value-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><circle cx="12" cy="11" r="2.4"/><path d="M12 13.4V16"/></svg>
+        <span>Unified data layer</span>
+      </div>
+      <div class="value-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg>
+        <span>Controlled access</span>
+      </div>
+      <div class="value-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>
+        <span>Privacy-preserving computation</span>
+      </div>
+      <div class="value-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16l-7-3-7 3V4Z"/><path d="m9 11 2 2 4-4"/></svg>
+        <span>Verifiable use</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM & OPPORTUNITY ============ -->
+<section class="section" id="platform">
+  <div class="container split">
+    <div class="reveal">
+      <div class="eyebrow">The challenge</div>
+      <h2>Health data is fragmented across systems. Secure collaboration shouldn't be.</h2>
+      <p class="lede">Health data sits across hospitals, laboratories and care systems. Connecting it for research and analytics is hard when interoperability, access and protection are handled separately.</p>
+      <p class="support">Lumina brings those functions together, enabling authorized use without unrestricted disclosure.</p>
+      <a href="/platform" class="text-link" style="margin-top:20px">Explore the Lumina platform <span class="arrow">→</span></a>
+    </div>
+    <div class="diagram-frame reveal">
+      <svg viewBox="0 0 620 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram: healthcare data sources connect through Lumina infrastructure to authorized applications">
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 6 4 1 7" stroke="#16B8A6" stroke-width="1.4" fill="none"/></marker></defs>
+        <!-- data sources -->
+        <text x="20" y="26" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#98B0C2">HEALTHCARE DATA SOURCES</text>
+        <g fill="#10263A" stroke="#73D6E7" stroke-opacity=".24" stroke-width="1">
+          <rect x="20" y="40" width="130" height="40" rx="4"/><rect x="20" y="88" width="130" height="40" rx="4"/><rect x="20" y="136" width="130" height="40" rx="4"/><rect x="20" y="184" width="130" height="40" rx="4"/><rect x="20" y="232" width="130" height="40" rx="4"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="11.5" fill="#EAF3F8">
+          <text x="34" y="65">Hospitals</text><text x="34" y="113">Laboratories</text><text x="34" y="161">Healthcare providers</text><text x="34" y="209">Clinical registries</text><text x="34" y="257">Research systems</text>
+        </g>
+        <g stroke="#16B8A6" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ar)">
+          <path d="M154 60H210"/><path d="M154 108H210"/><path d="M154 156H210"/><path d="M154 204H210"/><path d="M154 252H210"/>
+        </g>
+
+        <!-- infrastructure -->
+        <rect x="210" y="40" width="200" height="250" rx="6" fill="#0E2233" stroke="#16B8A6" stroke-width="1.6"/>
+        <text x="226" y="58" font-family="Inter,sans-serif" font-size="9" font-weight="600" letter-spacing="1" fill="#16B8A6">LUMINA INFRASTRUCTURE</text>
+        <g fill="#122A40" stroke="#73D6E7" stroke-opacity=".2" stroke-width="1">
+          <rect x="226" y="66" width="168" height="38" rx="4"/><rect x="226" y="114" width="168" height="38" rx="4"/><rect x="226" y="162" width="168" height="38" rx="4"/><rect x="226" y="210" width="168" height="38" rx="4"/><rect x="226" y="258" width="168" height="38" rx="4"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="11" fill="#EAF3F8">
+          <text x="240" y="90">Data interoperability</text><text x="240" y="138">Cryptographic custody</text><text x="240" y="186">Access authorization</text><text x="240" y="234" font-size="10.5">Privacy-preserving computation</text><text x="240" y="282" font-size="10.5">Verifiable audit records</text>
+        </g>
+
+        <!-- authorized applications -->
+        <g stroke="#16B8A6" stroke-width="1.6" stroke-linecap="round" marker-end="url(#ar)">
+          <path d="M414 60H466"/><path d="M414 108H466"/><path d="M414 156H466"/><path d="M414 204H466"/><path d="M414 252H466"/>
+        </g>
+        <text x="466" y="26" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#98B0C2">AUTHORIZED APPLICATIONS</text>
+        <g fill="#10263A" stroke="#73D6E7" stroke-opacity=".24" stroke-width="1">
+          <rect x="466" y="40" width="134" height="40" rx="4"/><rect x="466" y="88" width="134" height="40" rx="4"/><rect x="466" y="136" width="134" height="40" rx="4"/><rect x="466" y="184" width="134" height="40" rx="4"/><rect x="466" y="232" width="134" height="40" rx="4"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="10.5" fill="#EAF3F8">
+          <text x="478" y="65">Clinical collaboration</text><text x="478" y="113">Medical research</text><text x="478" y="161">Pharmaceutical development</text><text x="478" y="209">Healthcare analytics</text><text x="478" y="257">AI workloads</text>
+        </g>
+
+        <path d="M310 40V28" stroke="#73D6E7" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <rect x="246" y="0" width="128" height="28" rx="4" fill="#122A40" stroke="#73D6E7" stroke-width="1"/>
+        <text x="310" y="19" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#EAF3F8">PATIENT CUSTODY</text>
+        <text x="310" y="320" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#98B0C2">An infrastructure layer that works alongside existing healthcare systems, not a replacement for them.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATFORM ============ -->
+<section class="section-tight" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Core capabilities</div>
+      <h2>Infrastructure for connecting, protecting and using health data.</h2>
+      <p class="lede">Lumina brings together the capabilities needed to manage health information across participating organizations, from data integration and encryption to authorization and protected computation.</p>
+    </div>
+    <div class="diff-list">
+      <div class="diff-row reveal">
+        <div class="diff-num">01</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M8 8h8v8H8z"/></svg></div>
+        <h3>Interoperability</h3>
+        <p>Connect existing healthcare systems through institutional integrations and standardized data exchange, including FHIR-based interfaces.</p>
+      </div>
+      <div class="diff-row reveal">
+        <div class="diff-num">02</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/></svg></div>
+        <h3>Cryptographic custody</h3>
+        <p>Protect health records with encryption and cryptographic key controls, separating data storage from unrestricted access to plaintext.</p>
+      </div>
+      <div class="diff-row reveal">
+        <div class="diff-num">03</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="M9 12h6"/></svg></div>
+        <h3>Access authorization</h3>
+        <p>Define which participants can access health information, what they can use, for which purposes and under what authority.</p>
+      </div>
+      <div class="diff-row reveal">
+        <div class="diff-num">04</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3>Privacy-preserving computation</h3>
+        <p>Enable approved research, analytics and AI workloads using appropriate confidential and cryptographic computing technologies.</p>
+      </div>
+      <div class="diff-row reveal">
+        <div class="diff-num">05</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-3-7 3V3Z"/><path d="m9 10 2 2 4-4"/></svg></div>
+        <h3>Verifiable accountability</h3>
+        <p>Generate auditable evidence of important access, key-release, computation and output-disclosure activities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAKEHOLDERS ============ -->
+<section class="section" id="solutions">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Who uses Lumina</div>
+      <h2>One infrastructure for healthcare data providers and data users.</h2>
+      <p class="lede">Lumina connects organizations that generate, manage, research and use health information through shared infrastructure with defined access rights and responsibilities.</p>
+    </div>
+    <div class="stake-grid">
+      <a class="stake reveal" href="/solutions/hospitals">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V6l7-3 7 3v15M9 21v-5h6v5M8 9h1M12 9h1M16 9h1M8 13h1M12 13h1M16 13h1"/></svg></div>
+        <h3>Hospitals &amp; Healthcare Providers</h3>
+        <p>Connect existing EHR and clinical systems, maintain control over source infrastructure and enable authorized data exchange with other participants.</p>
+        <span class="go">Explore hospital solutions <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/solutions/pharmaceutical">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="10" rx="5" transform="rotate(-25 12 12)"/><path d="M8 16 16 8"/></svg></div>
+        <h3>Pharmaceutical Companies</h3>
+        <p>Support clinical research, drug development and real-world evidence generation through authorized access to relevant health data and governed research workflows.</p>
+        <span class="go">Explore pharmaceutical solutions <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/solutions/insurers">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg></div>
+        <h3>Insurers &amp; Health Payers</h3>
+        <p>Use appropriately authorized health information for permitted healthcare analytics, population-health insights and other approved applications.</p>
+        <span class="go">Explore insurer solutions <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/solutions/governments">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V10l8-5 8 5v11M9 21v-6h6v6"/></svg></div>
+        <h3>Governments &amp; Public Health</h3>
+        <p>Support public-health research, health-system planning and institutional coordination through controlled access to relevant data under applicable legal frameworks.</p>
+        <span class="go">Explore government solutions <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/solutions/researchers">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg></div>
+        <h3>Research Institutions</h3>
+        <p>Collaborate across participating data sources and conduct approved studies through governed access and privacy-preserving research workflows.</p>
+        <span class="go">Explore research solutions <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/solutions/ai">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3" rx=".5"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg></div>
+        <h3>AI &amp; Health Technology</h3>
+        <p>Develop and run healthcare AI applications using authorized health data and controlled computing environments.</p>
+        <span class="go">Explore AI solutions <span>→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section-tight" id="how-it-works" style="background:var(--white);border-top:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The data lifecycle</div>
+      <h2>How health data is connected, protected and used.</h2>
+    </div>
+
+    <div class="workflow reveal" id="workflow">
+      <div class="workflow-track"></div>
+      <div class="wf-grid">
+        <button type="button" class="wf-step" data-step="1" data-title="Connect" aria-pressed="false"><div class="wf-num">01</div><h3>Connect</h3><p>Healthcare organizations connect existing clinical systems through institutional connectors and standardized data interfaces.</p></button>
+        <button type="button" class="wf-step" data-step="2" data-title="Secure" aria-pressed="false"><div class="wf-num">02</div><h3>Secure</h3><p>Health records are encrypted and stored in approved environments. Cryptographic keys are managed separately from the underlying storage infrastructure.</p></button>
+        <button type="button" class="wf-step" data-step="3" data-title="Authorize" aria-pressed="false"><div class="wf-num">03</div><h3>Authorize</h3><p>Access and processing are governed by defined permissions, patient authorization where applicable, and institutional or legal authority.</p></button>
+        <button type="button" class="wf-step" data-step="4" data-title="Compute" aria-pressed="false"><div class="wf-num">04</div><h3>Compute</h3><p>Approved research, analytics and AI workloads process authorized data using appropriate privacy and security controls.</p></button>
+        <button type="button" class="wf-step" data-step="5" data-title="Verify" aria-pressed="false"><div class="wf-num">05</div><h3>Verify</h3><p>Important access, processing and output-disclosure activities generate audit evidence for review and accountability.</p></button>
+      </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY LAYERS ============ -->
+<section class="section privacy-layers" id="privacy-layers">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Privacy &amp; security</div>
+      <h2>Patient privacy built into every layer of health data</h2>
+      <p class="support" style="margin-top:16px">Lumina combines zero-knowledge identity verification, patient-controlled encryption and privacy-preserving technologies to protect health information throughout its lifecycle. This allows verified participants to access and collaborate on health data without exposing patient identities.</p>
+      <div class="mini-label">Four layers of privacy protection</div>
+    </div>
+
+    <div class="diff-list reveal">
+      <div class="diff-row">
+        <div class="diff-num">01</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
+        <h3>Private identity verification</h3>
+        <p>Zero-knowledge proofs allow users and institutions to prove their identity, credentials or authorization without unnecessarily revealing the underlying information.</p>
+      </div>
+      <div class="diff-row">
+        <div class="diff-num">02</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></div>
+        <h3>Patient-controlled encryption</h3>
+        <p>Health records are encrypted, with cryptographic keys controlled by patients or delegated through carefully scoped permissions. Storage providers do not automatically have access to readable records.</p>
+      </div>
+      <div class="diff-row">
+        <div class="diff-num">03</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg></div>
+        <h3>Controlled data access and sharing</h3>
+        <p>Every access request is checked against identity, permissions, purpose and applicable legal authority. Patients can grant scoped access without giving organizations unrestricted control over their records.</p>
+      </div>
+      <div class="diff-row">
+        <div class="diff-num">04</div>
+        <div class="diff-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3>Privacy-preserving computation</h3>
+        <p>Confidential computing, multi-party computation and homomorphic encryption support approved research and analytics while limiting exposure of underlying patient information.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PATIENT CONTROL ============ -->
+<section class="section patient-section" id="patient-control">
+  <div class="container split">
+    <div class="reveal">
+      <div class="eyebrow">Patient sovereignty</div>
+      <h2>Patients retain cryptographic control over access to their health information.</h2>
+      <p class="lede">Lumina gives individuals cryptographic credentials and tools to authorize access to their health information while supporting the operational and legal responsibilities of healthcare institutions.</p>
+      <div class="patient-list">
+        <div class="patient-item"><span>01</span><p>Hold and manage cryptographic credentials.</p></div>
+        <div class="patient-item"><span>02</span><p>Authorize defined access to their health information.</p></div>
+        <div class="patient-item"><span>03</span><p>Review recorded data-access and use activities.</p></div>
+        <div class="patient-item"><span>04</span><p>Participate in eligible voluntary research and commercial data uses.</p></div>
+        <div class="patient-item"><span>05</span><p>Receive compensation or other agreed benefits where applicable.</p></div>
+      </div>
+      <p class="patient-note">Institutional access and processing can also operate under applicable legal authority, independently of voluntary commercial-use permissions.</p>
+      <div style="margin-top:32px"><a href="/patients" class="text-link">Explore patient self-custody <span class="arrow">→</span></a></div>
+    </div>
+    <div class="diagram-frame reveal">
+      <svg viewBox="0 0 560 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Patient-controlled credentials authorize defined access while institutional processing may follow a separate legal authority">
+        <defs><radialGradient id="pcAura" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#73D6E7" stop-opacity=".16"/><stop offset="1" stop-color="#16B8A6" stop-opacity="0"/></radialGradient></defs>
+        <rect width="560" height="420" fill="#0B1728"/>
+        <circle cx="280" cy="210" r="250" fill="url(#pcAura)"/>
+        <g transform="translate(60,120)">
+          <rect width="210" height="180" rx="6" fill="#0E2233" stroke="#16B8A6" stroke-width="1.6"/>
+          <text x="20" y="28" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="1.2" fill="#73D6E7">PATIENT CONTROL</text>
+          <circle cx="105" cy="82" r="22" stroke="#73D6E7" stroke-width="2" fill="none"/>
+          <path d="M74 134c4-18 15-27 31-27s27 9 31 27" stroke="#73D6E7" stroke-width="2" fill="none"/>
+          <text x="105" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#EAF3F8">Cryptographic credentials</text>
+        </g>
+        <g stroke="#16B8A6" stroke-width="1.6" stroke-linecap="round"><path d="M276 180h72"/><path d="M276 250h72"/></g>
+        <g transform="translate(350,110)">
+          <rect width="160" height="120" rx="6" fill="#0E2233" stroke="#73D6E7" stroke-opacity=".35"/>
+          <text x="18" y="26" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="1" fill="#73D6E7">VOLUNTARY USE</text>
+          <text x="18" y="60" font-family="Inter,sans-serif" font-size="12" fill="#EAF3F8">Patient authorization</text>
+          <text x="18" y="84" font-family="Inter,sans-serif" font-size="12" fill="#EAF3F8">Defined permissions</text>
+          <text x="18" y="108" font-family="Inter,sans-serif" font-size="12" fill="#EAF3F8">Benefit sharing</text>
+        </g>
+        <g transform="translate(350,200)">
+          <rect width="160" height="100" rx="6" fill="#0E2233" stroke="#73D6E7" stroke-opacity=".35"/>
+          <text x="18" y="26" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="1" fill="#73D6E7">INSTITUTIONAL USE</text>
+          <text x="18" y="58" font-family="Inter,sans-serif" font-size="12" fill="#EAF3F8">Legal authority</text>
+          <text x="18" y="82" font-family="Inter,sans-serif" font-size="12" fill="#EAF3F8">Operational duties</text>
+        </g>
+        <text x="280" y="352" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#7FA3B6">Two distinct control paths within one infrastructure.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH & INNOVATION ============ -->
+<section class="section research" id="research">
+  <div class="container">
+    <div class="research-grid">
+    <div class="reveal">
+      <div class="eyebrow">Research &amp; innovation</div>
+      <h2>Enable healthcare research and AI using authorized health data.</h2>
+      <p class="lede">Lumina supports approved research, analytics and AI workloads with governed access and computation, using privacy-preserving computation where appropriate. Eligible voluntary commercial uses can support compensation and benefit-sharing.</p>
+
+
+    </div>
+
+    <div class="research-visual reveal">
+      <svg viewBox="0 0 560 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Encrypted inputs pass through a protected computation boundary to produce approved aggregate outputs">
+        <text x="20" y="24" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="1.3" fill="#98B0C2">AUTHORIZED DATA SOURCES</text>
+        <g fill="#10263A" stroke="#73D6E7" stroke-opacity=".24" stroke-width="1">
+          <rect x="20" y="40" width="124" height="38" rx="4"/><rect x="20" y="88" width="124" height="38" rx="4"/><rect x="20" y="136" width="124" height="38" rx="4"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="12" fill="#EAF3F8"><text x="36" y="64">Hospital records</text><text x="36" y="112">Research cohorts</text><text x="36" y="160">Clinical registries</text></g>
+        <g stroke="#16B8A6" stroke-width="1.6" stroke-linecap="round"><path d="M148 59h72"/><path d="M148 107h72"/><path d="M148 155h72"/></g>
+
+        <rect x="220" y="24" width="150" height="200" rx="6" fill="#122A40" stroke="#16B8A6" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="295" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="1.1" fill="#16B8A6">AUTHORIZED DATA ACCESS</text>
+        <g transform="translate(295,125)" stroke="#73D6E7" stroke-width="1.6" fill="none">
+          <rect x="-30" y="-24" width="60" height="48" rx="4"/><path d="M-15-24v48M15-24v48M-30-8h60M-30 8h60"/>
+        </g>
+        <text x="295" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#98B0C2">Workload-specific privacy methods</text>
+        <text x="295" y="206" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#98B0C2">Protected computation</text>
+
+        <g stroke="#16B8A6" stroke-width="1.6" stroke-linecap="round"><path d="M374 124h64"/></g>
+        <text x="446" y="24" font-family="Inter,sans-serif" font-size="9.5" letter-spacing="1.3" fill="#98B0C2">APPROVED OUTPUTS</text>
+        <g fill="#10263A" stroke="#73D6E7" stroke-opacity=".24" stroke-width="1">
+          <rect x="446" y="40" width="100" height="38" rx="4"/><rect x="446" y="88" width="100" height="38" rx="4"/><rect x="446" y="136" width="100" height="38" rx="4"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="10.5" fill="#EAF3F8"><text x="454" y="64">Approved research results</text><text x="454" y="112">Statistical insights</text><text x="454" y="160">Verified outputs</text></g>
+        <text x="280" y="268" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#98B0C2">Access to underlying records is governed by authorization. Raw data export is not the default.</text>
+
+        <line x1="20" y1="330" x2="540" y2="330" stroke="#73D6E7" stroke-opacity=".3" stroke-width="1"/>
+        <g transform="translate(20,352)">
+          <rect x="0" y="0" width="520" height="46" rx="4" fill="#0E2233" stroke="#73D6E7" stroke-opacity=".2"/>
+          <text x="20" y="29" font-family="Inter,sans-serif" font-size="12" fill="#98B0C2">Access · processing · output disclosures generate verifiable audit evidence</text>
+        </g>
+      </svg>
+    </div>
+    </div>
+    <div class="stake-grid">
+      <a class="stake reveal" href="/research-ai/medical-research">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg></div>
+        <h3>Medical research</h3>
+        <p>Collaborative studies across participating data sources using governed access and privacy-preserving workflows.</p>
+        <span class="go">Explore medical research <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/research-ai/pharmaceutical">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="10" rx="5" transform="rotate(-25 12 12)"/><path d="M8 16 16 8"/></svg></div>
+        <h3>Pharmaceutical development</h3>
+        <p>Clinical research and drug development supported by authorized access to relevant health data.</p>
+        <span class="go">Explore pharmaceutical research <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/research-ai/real-world-evidence">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V7M10 19V4M16 19v-8M22 19V9"/></svg></div>
+        <h3>Real-world evidence</h3>
+        <p>Generate evidence from routine care data under defined permissions and privacy controls.</p>
+        <span class="go">Explore real-world evidence <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/research-ai/healthcare-ai">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.5" y="10.5" width="3" height="3" rx=".5"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></svg></div>
+        <h3>Healthcare AI</h3>
+        <p>Develop, evaluate and deploy AI applications using authorized data and controlled computation environments.</p>
+        <span class="go">Explore healthcare AI <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/research-ai/population-health">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+        <h3>Population health</h3>
+        <p>Population-health analytics across connected institutions using aggregated and protected data.</p>
+        <span class="go">Explore population health <span>→</span></span>
+      </a>
+      <a class="stake reveal" href="/research-ai/multi-institution">
+        <div class="stake-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8 11 8-4M8 13l8 4"/></svg></div>
+        <h3>Multi-institution analysis</h3>
+        <p>Joint analysis across organizations without making raw patient-level data export the default.</p>
+        <span class="go">Explore multi-institution analysis <span>→</span></span>
+      </a>
+    </div>
+    <div style="margin-top:28px"><a href="/research-ai" class="text-link">Explore Research &amp; AI <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- ============ PARTNER ============ -->
+<section class="section partner" id="partner">
+  <div class="container reveal">
+    <div class="eyebrow" style="justify-content:center">Partner with Lumina</div>
+    <h2>Connect your systems. Enable authorized health-data collaboration.</h2>
+    <p>Join the healthcare organizations, research institutions and technology providers using Lumina's infrastructure to connect health-data systems, protect sensitive records and support authorized data use.</p>
+    <div class="partner-actions">
+      <a href="/partner" class="btn btn-primary">Partner with Lumina</a>
+      <a href="/contact" class="btn btn-outline">Contact the team</a>
+    </div>
+    <a class="lightpaper-tag" href="/Lumina_Architecture_Technical_Lightpaper_v1.0.pdf" download="Lumina_Architecture_Technical_Lightpaper_v1.0.pdf" aria-label="Read the Architecture and Technical Lightpaper, version 1.0, PDF, 144 KB">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+      <span>Read the Lightpaper</span>
+      <span class="lightpaper-meta">PDF · v1.0 · 144 KB</span>
+      <span class="lightpaper-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Frequently asked questions</div>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary>Is Lumina another electronic health record (EHR) system?</summary>
+        <p>No. Lumina is health-data infrastructure designed to connect existing healthcare systems. It works alongside EHRs rather than replacing them.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does Lumina protect patient privacy?</summary>
+        <p>Through encryption, cryptographic key management, controlled access and privacy-preserving computation. The protections applied depend on the data and workload.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does patient control work?</summary>
+        <p>Patients retain control over their cryptographic credentials and authorization mechanisms. Access can be scoped by recipient, records, purpose and duration.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Who can access patient health data?</summary>
+        <p>Only verified participants with appropriate authorization or a documented legal basis. Network membership alone does not grant access.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can organizations use health data without seeing patient records?</summary>
+        <p>Some workloads can use confidential computing, multi-party computation or homomorphic encryption to reduce exposure of underlying records.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can patients revoke access?</summary>
+        <p>Patients can revoke future access under applicable permissions. Revocation cannot retrieve information already disclosed or guarantee deletion from completed analyses or trained models.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where is health data stored?</summary>
+        <p>In approved Lumina-managed, institutional or patient-selected environments. Records are encrypted, and storage operators do not automatically receive decryption keys.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does Lumina ensure accountability?</summary>
+        <p>Meaningful access, processing and disclosure events generate signed, tamper-evident audit evidence.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="about">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="Lumina, home">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M29 11A13 13 0 1 0 31 24" stroke="#16B8A6" stroke-width="2.4" stroke-linecap="round"/>
+        <g stroke="#16B8A6" stroke-width="1.5" stroke-linecap="round">
+          <path d="M20 20 12.5 24"/><path d="M20 20 27.5 23.5"/><path d="M20 20 18 12.5"/>
+        </g>
+        <circle cx="20" cy="20" r="3.2" fill="#16B8A6"/>
+        <circle cx="12" cy="24.5" r="2" fill="#16B8A6"/>
+        <circle cx="28" cy="24" r="2" fill="#16B8A6"/>
+        <circle cx="17.6" cy="11.8" r="2" fill="#16B8A6"/>
+      </svg>
+          <span>LUMINA</span>
+        </a>
+        <p>Infrastructure for secure health-data exchange and privacy-preserving computation.</p>
+      </div>
+      <div class="footer-col"><h3>Platform</h3><a href="#platform">Overview</a><a href="#how-it-works">How it works</a><a href="/platform">Architecture</a><a href="#privacy-layers">Privacy &amp; Security</a></div>
+      <div class="footer-col"><h3>Solutions</h3><a href="/solutions/hospitals">Hospitals</a><a href="/solutions/pharmaceutical">Pharmaceutical Companies</a><a href="/solutions/insurers">Insurers</a><a href="/solutions/governments">Governments &amp; Public Health</a><a href="/solutions/researchers">Research Institutions</a><a href="/solutions/ai">AI &amp; Health Technology</a></div>
+      <div class="footer-col"><h3>Company</h3><a href="#research">Research &amp; AI</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms of use</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lumina. All rights reserved.</span>
+      <div><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms of use</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var header=document.getElementById('site-header');
+  var navLinks=[].slice.call(document.querySelectorAll('.main-nav a[href^="#"]'));
+  var navSections=['platform','solutions','privacy','research'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  function updateNav(){
+    var marker=window.scrollY+window.innerHeight*0.35;
+    var current='';
+    navSections.forEach(function(s){ if(s.offsetTop<=marker) current=s.id; });
+    navLinks.forEach(function(a){ a.classList.toggle('active',a.getAttribute('href')==='#'+current); });
+  }
+  function onScroll(){
+    header.classList.toggle('scrolled',window.scrollY>8);
+    updateNav();
+  }
+  onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---------- navigation ---------- */
+  var toggle=document.getElementById('menu-toggle');
+  var menu=document.getElementById('mobile-menu');
+  function setMenu(open){
+    menu.classList.toggle('open',open);
+    menu.setAttribute('aria-hidden',String(!open));
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  toggle.addEventListener('click',function(){ setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+  window.addEventListener('resize',function(){ if(window.innerWidth>900) setMenu(false); });
+
+  var dropToggle=document.getElementById('solutions-toggle');
+  var dropItem=dropToggle?dropToggle.closest('.nav-item'):null;
+  function openDrop(open){
+    if(!dropItem) return;
+    dropItem.classList.toggle('open',open);
+    dropToggle.setAttribute('aria-expanded',String(open));
+  }
+  if(dropToggle){
+    dropToggle.addEventListener('click',function(e){
+      e.stopPropagation();
+      openDrop(dropToggle.getAttribute('aria-expanded')!=='true');
+    });
+    document.addEventListener('click',function(e){ if(dropItem&&!dropItem.contains(e.target)) openDrop(false); });
+    dropItem.querySelectorAll('.nav-drop a').forEach(function(a){ a.addEventListener('click',function(){ openDrop(false); }); });
+  }
+
+  /* ---------- hero custody diagram ---------- */
+  var visual=document.querySelector('.hero-visual');
+  var nodes=[].slice.call(document.querySelectorAll('.custody-node'));
+  var highlight=document.getElementById('custody-highlight');
+  var caption=document.getElementById('custody-caption');
+  var resetBtn=document.getElementById('custody-reset');
+  var nodeCopy={
+    hospital:{line:'#l1',title:'Hospital',text:'Hospitals connect EHR and clinical systems and enable authorized data exchange without replacing existing infrastructure.'},
+    research:{line:'#l2',title:'Research',text:'Research institutions collaborate across data sources and conduct approved studies through governed access.'},
+    pharma:{line:'#l3',title:'Pharmaceutical',text:'Pharmaceutical companies support clinical research and real-world evidence through authorized access to relevant data.'},
+    insurer:{line:'#l4',title:'Insurer',text:'Insurers use appropriately authorized information for permitted healthcare and population-health analytics.'},
+    government:{line:'#l5',title:'Government',text:'Governments coordinate public-health research and planning under applicable legal frameworks.'},
+    ai:{line:'#l6',title:'AI',text:'AI developers run authorized workloads using protected health data and controlled computing environments.'}
+  };
+  var lockedNode=null;
+  function renderNode(key){
+    if(!key){
+      visual.removeAttribute('data-active');
+      nodes.forEach(function(n){ n.classList.remove('is-active'); });
+      caption.textContent='Select an organization to see how it connects to Lumina.';
+      resetBtn.hidden=true;
+      return;
+    }
+    var d=nodeCopy[key];
+    if(!d) return;
+    visual.setAttribute('data-active',key);
+    nodes.forEach(function(n){ n.classList.toggle('is-active',n.getAttribute('data-key')===key); });
+    highlight.setAttribute('href',d.line);
+    caption.innerHTML='<strong>'+d.title+'</strong> — '+d.text;
+    resetBtn.hidden=false;
+  }
+  function toggleNode(key){
+    lockedNode=(lockedNode===key)?null:key;
+    renderNode(lockedNode);
+  }
+  nodes.forEach(function(n){
+    var key=n.getAttribute('data-key');
+    n.addEventListener('mouseenter',function(){ if(!reduce) renderNode(key); });
+    n.addEventListener('mouseleave',function(){ if(!reduce) renderNode(lockedNode); });
+    n.addEventListener('focus',function(){ renderNode(key); });
+    n.addEventListener('blur',function(){ renderNode(lockedNode); });
+    n.addEventListener('click',function(e){ e.stopPropagation(); toggleNode(key); });
+    n.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleNode(key); }
+    });
+  });
+  resetBtn.addEventListener('click',function(){ lockedNode=null; renderNode(null); });
+
+  /* ---------- FAQ accordion (one open at a time) ---------- */
+  var faqItems=[].slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    item.addEventListener('toggle',function(){
+      if(!item.open) return;
+      faqItems.forEach(function(other){ if(other!==item) other.open=false; });
+    });
+  });
+
+  /* ---------- global keyboard ---------- */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    setMenu(false);
+    openDrop(false);
+    lockedNode=null;
+    renderNode(null);
+  });
+
+  /* ---------- scroll reveals (replay on every re-entry) ---------- */
+  var reveals=document.querySelectorAll('.reveal');
+  var workflow=document.getElementById('workflow');
+  var hero=document.querySelector('.hero');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        e.target.classList.toggle('in',e.isIntersecting);
+      });
+    },{threshold:0.05,rootMargin:'0px 0px -5% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+    if(workflow) io.observe(workflow);
+    if(hero) io.observe(hero);
+  }else{
+    reveals.forEach(function(el){ el.classList.add('in'); });
+    if(workflow) workflow.classList.add('in');
+    if(hero) hero.classList.add('in');
+  }
+  window.setTimeout(function(){
+    var any=document.querySelectorAll('.reveal.in').length||(hero&&hero.classList.contains('in'));
+    if(!any){
+      reveals.forEach(function(el){ el.classList.add('in'); });
+      if(workflow) workflow.classList.add('in');
+      if(hero) hero.classList.add('in');
+    }
+  },1200);
+})();
+</script>
+</body>
+</html>
