@@ -27,11 +27,11 @@
   --cyan:#73D6E7;
   --off:#0B1728;
   --white:#10243A;
-  --slate:#98B0C2;
+  --slate:#A9BECD;
   --pale:#122A40;
   --line:rgba(115,214,231,.16);
   --line-dark:rgba(255,255,255,.14);
-  --text:#EAF3F8;
+  --text:#F4F8FB;
 
   --s1:8px; --s2:16px; --s3:24px; --s4:32px;
   --s5:48px; --s6:64px; --s7:96px; --s8:128px;
@@ -42,7 +42,7 @@
   --body:'Inter',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:88px;background:#0B1728;color-scheme:dark}
 body{font-family:var(--body);font-size:17px;line-height:1.7;color:var(--navy);background:var(--off);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4{font-family:var(--head);font-weight:600;letter-spacing:-.035em;line-height:1.12;color:var(--navy)}
 a{color:inherit;text-decoration:none}
@@ -73,7 +73,7 @@ button{font:inherit}
 .btn-ghost-light:hover{background:rgba(255,255,255,.07)}
 
 /* ================= HEADER ================= */
-.site-header{position:sticky;top:0;z-index:100;background:rgba(11,23,40,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(11,23,40,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s}
 .site-header.scrolled{background:rgba(11,23,40,.97);border-bottom-color:var(--line);box-shadow:0 4px 20px rgba(0,0,0,.22)}
 .header-inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);height:76px;display:flex;align-items:center;gap:var(--s5)}
 .logo{display:inline-flex;align-items:center;gap:11px;flex:none}
@@ -364,6 +364,7 @@ button.wf-step{background:none;border:0;width:100%;cursor:pointer;font:inherit;c
   .flow-line{animation:none}
 }
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}.hero-copy>*{animation:none!important;opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
@@ -1171,8 +1172,8 @@ button.wf-step{background:none;border:0;width:100%;cursor:pointer;font:inherit;c
     if(hero) hero.classList.add('in');
   }
   window.setTimeout(function(){
-    var any=document.querySelectorAll('.reveal.in').length||(hero&&hero.classList.contains('in'));
-    if(!any){
+    var missing=[].slice.call(reveals).filter(function(el){ return !el.classList.contains('in'); });
+    if(missing.length||(hero&&!hero.classList.contains('in'))){
       reveals.forEach(function(el){ el.classList.add('in'); });
       if(workflow) workflow.classList.add('in');
       if(hero) hero.classList.add('in');
